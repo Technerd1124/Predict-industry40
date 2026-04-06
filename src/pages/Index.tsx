@@ -41,7 +41,7 @@ export default function Index() {
         <DashboardSidebar />
         <div className="flex-1 flex flex-col min-w-0">
           <Navbar onGenerateData={handleGenerate} status={prediction.status} />
-          <div className="flex items-center border-b border-border/30 px-4 h-10 lg:hidden">
+          <div className="flex items-center border-b border-border/30 px-4 h-10">
             <SidebarTrigger />
           </div>
           <main className="flex-1 p-4 md:p-6 space-y-6 grid-pattern overflow-auto">
@@ -53,9 +53,11 @@ export default function Index() {
               healthScore={prediction.healthScore}
             />
 
+            <StatusPanel prediction={prediction} />
+
             <MachineCharts data={data} />
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <PredictionPanel
                 onPredict={handlePredict}
                 defaultValues={{
@@ -65,7 +67,6 @@ export default function Index() {
                   runtime: Math.round(latest.runtime),
                 }}
               />
-              <StatusPanel prediction={prediction} />
               <MaintenancePanel suggestions={suggestions} />
             </div>
           </main>

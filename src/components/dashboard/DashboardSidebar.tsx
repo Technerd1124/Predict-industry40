@@ -1,4 +1,5 @@
 import { LayoutDashboard, BarChart3, BrainCircuit, ShieldCheck, Wrench, Settings } from "lucide-react";
+import { useState } from "react";
 import {
   Sidebar,
   SidebarContent,
@@ -12,7 +13,7 @@ import {
 } from "@/components/ui/sidebar";
 
 const navItems = [
-  { title: "Overview", icon: LayoutDashboard, active: true },
+  { title: "Overview", icon: LayoutDashboard },
   { title: "Analytics", icon: BarChart3 },
   { title: "Predictions", icon: BrainCircuit },
   { title: "Alerts", icon: ShieldCheck },
@@ -23,6 +24,7 @@ const navItems = [
 export default function DashboardSidebar() {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
+  const [activeItem, setActiveItem] = useState("Overview");
 
   return (
     <Sidebar collapsible="icon">
@@ -36,7 +38,8 @@ export default function DashboardSidebar() {
               {navItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton
-                    className={`transition-colors ${item.active ? "bg-primary/10 text-primary" : "text-sidebar-foreground hover:text-foreground hover:bg-sidebar-accent"}`}
+                    onClick={() => setActiveItem(item.title)}
+                    className={`transition-colors cursor-pointer ${activeItem === item.title ? "bg-primary/10 text-primary" : "text-sidebar-foreground hover:text-foreground hover:bg-sidebar-accent"}`}
                   >
                     <item.icon size={18} className="shrink-0" />
                     {!collapsed && <span className="text-sm">{item.title}</span>}
