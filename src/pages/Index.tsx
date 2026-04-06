@@ -41,7 +41,7 @@ export default function Index() {
         <DashboardSidebar />
         <div className="flex-1 flex flex-col min-w-0">
           <Navbar onGenerateData={handleGenerate} status={prediction.status} />
-          <div className="flex items-center border-b border-border/30 px-4 h-10 lg:hidden">
+          <div className="flex items-center border-b border-border/30 px-4 h-10">
             <SidebarTrigger />
           </div>
           <main className="flex-1 p-4 md:p-6 space-y-6 grid-pattern overflow-auto">
