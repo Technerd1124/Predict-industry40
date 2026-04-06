@@ -1,5 +1,6 @@
 import { Activity, Cpu, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import ThemeToggle from "./ThemeToggle";
 
 interface NavbarProps {
   onGenerateData: () => void;
@@ -31,6 +32,7 @@ export default function Navbar({ onGenerateData, status }: NavbarProps) {
         </div>
       </div>
       <div className="flex items-center gap-3">
+        <ThemeToggle />
         <Button
           variant="outline"
           size="sm"

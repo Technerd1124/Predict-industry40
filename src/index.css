@@ -6,6 +6,64 @@
 
 @layer base {
   :root {
+    --background: 210 20% 96%;
+    --foreground: 220 20% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 12%;
+
+    --primary: 185 72% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 16% 92%;
+    --secondary-foreground: 220 14% 30%;
+
+    --muted: 210 14% 94%;
+    --muted-foreground: 215 12% 45%;
+
+    --accent: 210 16% 90%;
+    --accent-foreground: 220 20% 12%;
+
+    --destructive: 0 72% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 20% 7%;
+
+    --success: 152 60% 38%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 210 14% 86%;
+    --input: 210 14% 86%;
+    --ring: 185 72% 40%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 215 14% 45%;
+    --sidebar-primary: 185 72% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 16% 94%;
+    --sidebar-accent-foreground: 220 20% 12%;
+    --sidebar-border: 210 14% 90%;
+    --sidebar-ring: 185 72% 40%;
+
+    --chart-cyan: 185 72% 40%;
+    --chart-amber: 38 92% 50%;
+    --chart-red: 0 72% 52%;
+    --chart-green: 152 60% 38%;
+    --chart-purple: 265 60% 58%;
+
+    --glow-primary: 0 0 20px hsl(185 72% 40% / 0.15);
+    --glow-warning: 0 0 20px hsl(38 92% 50% / 0.15);
+    --glow-danger: 0 0 20px hsl(0 72% 52% / 0.15);
+    --glow-success: 0 0 20px hsl(152 60% 38% / 0.15);
+  }
+
+  .dark {
     --background: 220 20% 7%;
     --foreground: 210 20% 92%;
 
@@ -39,8 +97,6 @@
     --border: 220 14% 16%;
     --input: 220 14% 16%;
     --ring: 185 72% 48%;
-
-    --radius: 0.75rem;
 
     --sidebar-background: 220 20% 5%;
     --sidebar-foreground: 210 14% 60%;
@@ -92,15 +148,15 @@
   }
   .text-gradient-primary {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(185 72% 48%), hsl(185 72% 68%));
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(185 72% 68%));
   }
   .glass-card {
     @apply bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl;
   }
   .grid-pattern {
     background-image: 
-      linear-gradient(hsl(220 14% 12% / 0.5) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(220 14% 12% / 0.5) 1px, transparent 1px);
+      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
     background-size: 40px 40px;
   }
 }
