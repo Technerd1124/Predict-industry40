@@ -1,5 +1,6 @@
 import { LayoutDashboard, BarChart3, BrainCircuit, ShieldCheck, Wrench, Settings } from "lucide-react";
-import { useState } from "react";
+import { NavLink } from "@/components/NavLink";
+import { useLocation } from "react-router-dom";
 import {
   Sidebar,
   SidebarContent,
@@ -13,18 +14,18 @@ import {
 } from "@/components/ui/sidebar";
 
 const navItems = [
-  { title: "Overview", icon: LayoutDashboard },
-  { title: "Analytics", icon: BarChart3 },
-  { title: "Predictions", icon: BrainCircuit },
-  { title: "Alerts", icon: ShieldCheck },
-  { title: "Maintenance", icon: Wrench },
-  { title: "Settings", icon: Settings },
+  { title: "Overview", url: "/", icon: LayoutDashboard },
+  { title: "Analytics", url: "/analytics", icon: BarChart3 },
+  { title: "Predictions", url: "/predictions", icon: BrainCircuit },
+  { title: "Alerts", url: "/alerts", icon: ShieldCheck },
+  { title: "Maintenance", url: "/maintenance", icon: Wrench },
+  { title: "Settings", url: "/settings", icon: Settings },
 ];
 
 export default function DashboardSidebar() {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
-  const [activeItem, setActiveItem] = useState("Overview");
+  const location = useLocation();
 
   return (
     <Sidebar collapsible="icon">
@@ -37,12 +38,16 @@ export default function DashboardSidebar() {
             <SidebarMenu>
               {navItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
-                    onClick={() => setActiveItem(item.title)}
-                    className={`transition-colors cursor-pointer ${activeItem === item.title ? "bg-primary/10 text-primary" : "text-sidebar-foreground hover:text-foreground hover:bg-sidebar-accent"}`}
-                  >
-                    <item.icon size={18} className="shrink-0" />
-                    {!collapsed && <span className="text-sm">{item.title}</span>}
+                  <SidebarMenuButton asChild>
+                    <NavLink
+                      to={item.url}
+                      end={item.url === "/"}
+                      className="transition-colors text-sidebar-foreground hover:text-foreground hover:bg-sidebar-accent"
+                      activeClassName="bg-primary/10 text-primary"
+                    >
+                      <item.icon size={18} className="shrink-0 mr-2" />
+                      {!collapsed && <span className="text-sm">{item.title}</span>}
+                    </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
