@@ -15,7 +15,8 @@ import Alerts from "./pages/Alerts";
 import Maintenance from "./pages/Maintenance";
 import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
-import { generateTimeSeriesData, predict } from "@/lib/machine-data";
+import { generateTimeSeriesData, predict, getMaintenanceSuggestions } from "@/lib/machine-data";
+import { apiService, type PredictionResponse, type MachineReading } from "@/lib/api";
 
 const queryClient = new QueryClient();
 
@@ -23,6 +24,32 @@ function AppContent() {
   const [data, setData] = useState(() => generateTimeSeriesData());
   const latest = data[data.length - 1];
   const prediction = predict(latest.temperature, latest.vibration, latest.load, latest.runtime);
+  const suggestions = getMaintenanceSuggestions(latest.temperature, latest.vibration, latest.load, latest.runtime);
+
+  // Convert to new API structure for initial data
+  const initialPrediction: PredictionResponse = {
+    machine_id: 'MCH-001',
+    timestamp: new Date().toISOString(),
+    input_parameters: {
+      temperature: latest.temperature,
+      vibration: latest.vibration,
+      load: latest.load,
+      runtime: latest.runtime
+    },
+    prediction: {
+      status: prediction.status,
+      health_score: prediction.healthScore,
+      failure_probability: Math.max(0, 100 - prediction.healthScore),
+      message: prediction.message,
+      probabilities: {
+        normal: prediction.status === 'normal' ? 80 : prediction.status === 'warning' ? 20 : 5,
+        warning: prediction.status === 'warning' ? 60 : prediction.status === 'normal' ? 15 : 25,
+        failure: prediction.status === 'failure' ? 70 : prediction.status === 'warning' ? 20 : 5
+      }
+    },
+    maintenance_suggestions: suggestions,
+    alert_sent: prediction.status === 'failure'
+  };
 
   const handleGenerate = useCallback(() => {
     setData(generateTimeSeriesData());
@@ -39,7 +66,7 @@ function AppContent() {
           </div>
           <main className="flex-1 p-4 md:p-6 grid-pattern overflow-auto">
             <Routes>
-              <Route path="/" element={<Index />} />
+              <Route path="/" element={<Index data={data} prediction={initialPrediction} suggestions={suggestions} />} />
               <Route path="/analytics" element={<Analytics />} />
               <Route path="/predictions" element={<Predictions />} />
               <Route path="/alerts" element={<Alerts />} />

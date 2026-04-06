@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Frontend Notification Test</title>
+    <script src="https://unpkg.com/sonner@1.5.0/dist/index.umd.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        button { padding: 10px 20px; margin: 10px; font-size: 16px; }
+        .critical { background: #ef4444; color: white; }
+        .warning { background: #f59e0b; color: white; }
+    </style>
+</head>
+<body>
+    <h1>PredictX Frontend Notification Test</h1>
+    <p>Click buttons to test toast notifications (same as system)</p>
+    
+    <button class="critical" onclick="testCritical()">
+        🚨 Test Critical Alert
+    </button>
+    
+    <button class="warning" onclick="testWarning()">
+        ⚠️ Test Warning Alert
+    </button>
+
+    <script>
+        // Test function to simulate exact same toast calls as in api.ts
+        function testCritical() {
+            sonner.toast.error(
+                '🚨 CRITICAL: Machine TEST-001 Failure Risk',
+                {
+                    description: 'Email alert sent - Immediate action required',
+                    duration: 8000,
+                    action: {
+                        label: 'View Details',
+                        onClick: () => console.log('Check machine details for critical alert'),
+                    },
+                }
+            );
+        }
+        
+        function testWarning() {
+            sonner.toast.warning(
+                '⚠️ WARNING: Machine TEST-002 Needs Attention',
+                {
+                    description: 'Email alert sent - Preventive maintenance recommended',
+                    duration: 6000,
+                }
+            );
+        }
+    </script>
+</body>
+</html>

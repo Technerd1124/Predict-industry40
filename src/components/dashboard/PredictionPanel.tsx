@@ -6,9 +6,10 @@ import { BrainCircuit } from "lucide-react";
 interface PredictionPanelProps {
   onPredict: (temp: number, vib: number, load: number, runtime: number) => void;
   defaultValues: { temperature: number; vibration: number; load: number; runtime: number };
+  isPredicting?: boolean;
 }
 
-export default function PredictionPanel({ onPredict, defaultValues }: PredictionPanelProps) {
+export default function PredictionPanel({ onPredict, defaultValues, isPredicting = false }: PredictionPanelProps) {
   const [temp, setTemp] = useState(defaultValues.temperature);
   const [vib, setVib] = useState(defaultValues.vibration);
   const [load, setLoad] = useState(defaultValues.load);
@@ -49,10 +50,11 @@ export default function PredictionPanel({ onPredict, defaultValues }: Prediction
       </div>
       <Button
         onClick={() => onPredict(temp, vib, load, runtime)}
+        disabled={isPredicting}
         className="w-full mt-6 bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
       >
         <BrainCircuit size={16} className="mr-2" />
-        Run Prediction
+        {isPredicting ? "Processing..." : "Run Prediction"}
       </Button>
     </div>
   );

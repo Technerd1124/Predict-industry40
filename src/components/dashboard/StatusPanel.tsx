@@ -1,6 +1,18 @@
 import { ShieldCheck, ShieldAlert, ShieldX } from "lucide-react";
 import { motion } from "framer-motion";
-import type { PredictionResult } from "@/lib/machine-data";
+
+interface PredictionResult {
+  status: "normal" | "warning" | "failure";
+  health_score: number;
+  healthScore?: number; // For backward compatibility
+  failure_probability: number;
+  message: string;
+  probabilities?: {
+    normal: number;
+    warning: number;
+    failure: number;
+  };
+}
 
 interface StatusPanelProps {
   prediction: PredictionResult;
@@ -15,6 +27,9 @@ const statusConfig = {
 export default function StatusPanel({ prediction }: StatusPanelProps) {
   const cfg = statusConfig[prediction.status];
   const Icon = cfg.icon;
+  
+  // Use health_score if available, otherwise fall back to healthScore for backward compatibility
+  const healthScore = prediction.health_score ?? prediction.healthScore ?? 0;
 
   return (
     <div className={`glass-card p-6 ${cfg.glowClass} transition-shadow duration-500`}>
@@ -32,13 +47,13 @@ export default function StatusPanel({ prediction }: StatusPanelProps) {
       <div className="mb-5">
         <div className="flex justify-between text-xs mb-2">
           <span className="text-muted-foreground">Health Score</span>
-          <span className="font-mono font-bold text-foreground">{prediction.healthScore}%</span>
+          <span className="font-mono font-bold text-foreground">{healthScore}%</span>
         </div>
         <div className="h-3 bg-secondary rounded-full overflow-hidden">
           <motion.div
             className={`h-full rounded-full ${cfg.barColor}`}
             initial={{ width: 0 }}
-            animate={{ width: `${prediction.healthScore}%` }}
+            animate={{ width: `${healthScore}%` }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           />
         </div>
