@@ -5,6 +5,8 @@ import logging
 import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
+from ml_model_trainer import PredictiveMaintenanceML
+from model_api import register_ml_endpoints
 
 app = Flask(__name__)
 CORS(app)
@@ -79,8 +81,16 @@ class SimplePredictor:
                 'message': f'Prediction failed: {str(e)}'
             }
 
-# Initialize predictor
+# Initialize predictors
 predictor = SimplePredictor()
+ml_predictor = PredictiveMaintenanceML()
+
+# Try to load pre-trained ML models
+try:
+    ml_predictor.load_models()
+    logger.info("ML models loaded successfully")
+except:
+    logger.warning("ML models not found. Using rule-based predictions. Run ml_model_trainer.py to train models.")
 
 def send_alert_email(machine_id, prediction_data, input_parameters):
     """Send email alert for critical failures with time prediction"""
@@ -258,11 +268,18 @@ def predict():
         load = float(data['load'])
         runtime = float(data['runtime'])
         
+        # Choose prediction method (ML if available, fallback to rule-based)
+        use_ml = data.get('use_ml', True) and ml_predictor.is_trained
+        
         logger.info(f"🔧 Processing prediction for Machine {machine_id}")
         logger.info(f"📊 Input: Temp={temperature}°C, Vib={vibration}mm/s, Load={load}%, Runtime={runtime}hrs")
+        logger.info(f"🤖 Using {'ML Model' if use_ml else 'Rule-based'} prediction")
         
         # Make prediction
-        prediction = predictor.predict(temperature, vibration, load, runtime)
+        if use_ml:
+            prediction = ml_predictor.predict_with_confidence(temperature, vibration, load, runtime)
+        else:
+            prediction = predictor.predict(temperature, vibration, load, runtime)
         
         if prediction['status'] == 'error':
             return jsonify(prediction), 500
@@ -326,6 +343,9 @@ def get_machines():
     return jsonify(machines)
 
 if __name__ == '__main__':
+    # Register ML-specific endpoints
+    register_ml_endpoints(app)
+    
     logger.info("🚀 Starting PredictX AI Backend API on http://localhost:5000")
     logger.info("📡 Endpoints available:")
     logger.info("  POST /predict - Machine failure prediction")
